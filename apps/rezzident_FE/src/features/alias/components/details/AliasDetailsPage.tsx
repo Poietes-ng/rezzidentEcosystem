@@ -59,7 +59,7 @@ export function AliasDetailsPage(): ReactNode {
   const modalConfig = activeModal ? CONFIRM_MODAL_CONFIGS[activeModal] : null
 
   return (
-    <AliasPageLayout title="Alias Details" unit={data?.primaryAccount.unit}>
+    <AliasPageLayout title="Alias Details" unit={data ? data.primaryAccount.unit : undefined}>
       <div className="mx-auto flex w-full max-w-[480px] flex-col gap-5 px-4 pt-4 pb-28 md:max-w-[560px] md:px-0">
         {isLoading && (
           <div role="status" aria-label="Loading alias details" className="flex flex-col gap-4">
