@@ -151,7 +151,7 @@ export let MOCK_PERMISSIONS_ERROR = false
 export let MOCK_ALIAS_STATUS_ERROR = false
 
 /** true = "Re-generate Link" and "Cancel Process" fail with the red error toast. */
-export let MOCK_INVITE_ERROR = true
+export let MOCK_INVITE_ERROR = false
 
 /** true = "Create Alias" on Step 3 fails. */
 export let MOCK_ALIAS_CREATE_ERROR = false
