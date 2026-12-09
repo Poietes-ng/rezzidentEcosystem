@@ -8,7 +8,7 @@ export type QuickActionTone = 'default' | 'danger'
 
 export const QUICK_ACTION_ROUTES: Record<Exclude<QuickActionId, 'panic'>, string> = {
   id: '/_authenticated/profile',
-  alias: '/_authenticated/profile',
+  alias: '/alias',
   vouch: '/app/vouch',
 }
 
