@@ -69,7 +69,8 @@ export function CreateAliasNameStep({
               filled={firstName.trim().length > 0}
               inputStyle={{
                 placeholderTransform: 'none',
-                borderColor: colors.stoneEdge,
+                borderColor: colors.mutedOlive,
+                filledBorderColor: colors.mutedOlive,
                 errorTextColor: colors.actionDark,
               }}
               aria-invalid={firstNameError ? 'true' : undefined}
@@ -104,7 +105,8 @@ export function CreateAliasNameStep({
               filled={lastName.trim().length > 0}
               inputStyle={{
                 placeholderTransform: 'none',
-                borderColor: colors.stoneEdge,
+                borderColor: colors.mutedOlive,
+                filledBorderColor: colors.mutedOlive,
                 errorTextColor: colors.actionDark,
               }}
               aria-invalid={lastNameError ? 'true' : undefined}

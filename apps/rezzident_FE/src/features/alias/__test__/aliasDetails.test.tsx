@@ -9,6 +9,7 @@ import {
 } from '../mocks/alias.mocks'
 import { getAlias, getAliases, resetAliasStore, setAliasInStore } from '../api/aliasQueries'
 import { aliasKeys } from '../api/aliasKeys'
+import { clearQueuedToast } from '../hooks/useToastState'
 import { createTestQueryClient, createTestQueryWrapper } from './testUtils'
 import type { AliasMember } from '../types/alias.types'
 
@@ -31,6 +32,7 @@ describe('AliasDetailsPage', () => {
     queryClient = createTestQueryClient()
     resetAliasMocks()
     resetAliasStore()
+    clearQueuedToast()
     mockCurrentAliasId = 'alias-1'
     vi.clearAllMocks()
   })
@@ -39,6 +41,7 @@ describe('AliasDetailsPage', () => {
     queryClient.clear()
     resetAliasMocks()
     resetAliasStore()
+    clearQueuedToast()
   })
 
   it('renders alias profile details, switches, and Deactivate button for active member', async () => {
@@ -338,6 +341,9 @@ describe('AliasDetailsPage', () => {
         expect(screen.queryByText('Deactivate Account?')).toBeNull()
         expect(screen.getByText('Deactivated')).toBeDefined()
       })
+      // Toast notification "Alias deactivated" appears
+      const toast = await screen.findByRole('status')
+      expect(toast.textContent).toContain('Alias deactivated')
       // Button turns to Reactivate Account
       expect(screen.getByRole('button', { name: 'Reactivate Account' })).toBeDefined()
       // Switches lock
@@ -391,6 +397,8 @@ describe('AliasDetailsPage', () => {
         expect(screen.queryByText('Reactivate Account?')).toBeNull()
         expect(screen.getByText('Active')).toBeDefined()
       })
+      const toast = await screen.findByRole('status')
+      expect(toast.textContent).toContain('Alias reactivated')
       expect(screen.getByRole('button', { name: 'Deactivate Account' })).toBeDefined()
       const switch1 = screen.getByRole('switch', { name: 'Generate visitor code' })
       expect((switch1 as HTMLButtonElement).disabled).toBe(false)
@@ -440,6 +448,8 @@ describe('AliasDetailsPage', () => {
       await waitFor(() => {
         expect(mockNavigate).toHaveBeenCalledWith({ to: '/alias' })
       })
+      const toast = await screen.findByRole('status')
+      expect(toast.textContent).toContain('Alias deleted')
 
       // Verify alias-1 is removed from store
       const allMembers = await getAliases()
@@ -515,6 +525,7 @@ describe('AliasDetailsPage', () => {
       ),
     ).toBeDefined()
     expect(screen.getByText('rezzident.app/alias/ali7829')).toBeDefined()
+    expect(screen.getByText('link_2')).toBeDefined()
     expect(screen.getByRole('button', { name: /copy/i })).toBeDefined()
     expect(screen.getByRole('button', { name: 'Share Link' })).toBeDefined()
 

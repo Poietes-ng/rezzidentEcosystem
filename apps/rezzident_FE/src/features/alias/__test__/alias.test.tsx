@@ -9,6 +9,7 @@ import {
   setMockAliasListError,
 } from '../mocks/alias.mocks'
 import { resetAliasStore } from '../api/aliasQueries'
+import { clearQueuedToast, queuePendingToast } from '../hooks/useToastState'
 import { createTestQueryClient, createTestQueryWrapper } from './testUtils'
 import type React from 'react'
 
@@ -46,6 +47,7 @@ describe('AliasListPage', () => {
     queryClient = createTestQueryClient()
     resetAliasMocks()
     resetAliasStore()
+    clearQueuedToast()
     vi.clearAllMocks()
   })
 
@@ -53,6 +55,7 @@ describe('AliasListPage', () => {
     queryClient.clear()
     resetAliasMocks()
     resetAliasStore()
+    clearQueuedToast()
   })
 
   it('renders primary account and member rows in populated state', async () => {
@@ -162,6 +165,7 @@ describe('AliasListPage', () => {
     render(<AliasListPage />, { wrapper })
 
     const backButton = screen.getByRole('button', { name: 'Back' })
+    expect(backButton.textContent).toContain('arrow_back_ios_new')
     fireEvent.click(backButton)
 
     expect(mockHistoryBack).toHaveBeenCalledTimes(1)
@@ -242,6 +246,15 @@ describe('AliasListPage', () => {
       expect(screen.getByText('Valentine Obumneme')).toBeDefined()
     })
   })
+
+  it('displays queued "Alias deleted" toast notification when redirected from delete action', async () => {
+    queuePendingToast('Alias deleted', 'success')
+    const wrapper = createTestQueryWrapper(queryClient)
+    render(<AliasListPage />, { wrapper })
+
+    const toast = await screen.findByRole('status')
+    expect(toast.textContent).toContain('Alias deleted')
+  })
 })
 
 describe('AliasViewAllPage', () => {
@@ -251,6 +264,7 @@ describe('AliasViewAllPage', () => {
     queryClient = createTestQueryClient()
     resetAliasMocks()
     resetAliasStore()
+    clearQueuedToast()
     vi.clearAllMocks()
   })
 
@@ -258,6 +272,7 @@ describe('AliasViewAllPage', () => {
     queryClient.clear()
     resetAliasMocks()
     resetAliasStore()
+    clearQueuedToast()
   })
 
   it('renders title, info card, and all alias rows in populated state', async () => {
@@ -292,6 +307,7 @@ describe('AliasViewAllPage', () => {
     render(<AliasViewAllPage />, { wrapper })
 
     const backButton = screen.getByRole('button', { name: 'Back' })
+    expect(backButton.textContent).toContain('arrow_back_ios_new')
     fireEvent.click(backButton)
 
     expect(mockHistoryBack).toHaveBeenCalledTimes(1)

@@ -1,23 +1,9 @@
 import type { AliasMember, AliasListState, PrimaryAccount } from '../types/alias.types'
 
-/*
- * Mock data for the Household Alias feature.
- *
- * The backend does not exist yet, so everything the Alias screens show comes from
- * this file. Only `api/aliasQueries.ts` imports it; components and hooks never do.
- * When the real API arrives, only the function bodies in `aliasQueries.ts` change.
- *
- * How to preview the different screens:
- *   - List states      -> change ACTIVE_ALIAS_LIST_STATE (populated | empty | max)
- *   - Failure states   -> set one of the MOCK_*_ERROR switches below to true
- *   - Details states   -> open /alias/<member id> (see the ids in MOCK_ALIAS_MEMBERS)
- *
- * Leave every switch at its default value when committing.
- */
-
 /**
- * The signed-in primary account holder, shown in the "Primary account" card.
- * `unit` is displayed under the page title on every Alias screen.
+ * Mock data for the Household Alias feature.
+ * Only `api/aliasQueries.ts` (and its split modules) imports it; components and hooks never do.
+ * Leave every switch at its default value when committing.
  */
 export const MOCK_PRIMARY_ACCOUNT: PrimaryAccount = {
   name: 'Valentine Obumneme',
@@ -25,24 +11,9 @@ export const MOCK_PRIMARY_ACCOUNT: PrimaryAccount = {
   unit: 'Block A • Unit 2',
 }
 
-/**
- * Phone numbers (10-digit local format without leading 0) treated as already registered
- * during the Create Alias step 1 phone check.
- */
+/** 10-digit local phone numbers treated as already registered during Create Alias step 1. */
 export const MOCK_REGISTERED_ALIAS_PHONES: readonly string[] = ['8012345678']
 
-/**
- * Every household member the primary account holder has created.
- *
- * Reading guide:
- *   - alias-1 ... alias-10  regular members shown on the list (the Figma "10 of 10" case)
- *   - alias-4               the deactivated example (locked switches, Reactivate button)
- *   - alias-pending-1       a pending invite that is still valid
- *   - alias-expired-1       a pending invite whose link has already expired
- *
- * `permissions` maps to the three switches on the details page:
- *   visitorCode = "Generate visitor code", forum = "Estate forum", bills = "Pay bills".
- */
 export const MOCK_ALIAS_MEMBERS: AliasMember[] = [
   {
     id: 'alias-1',
@@ -180,7 +151,7 @@ export let MOCK_PERMISSIONS_ERROR = false
 export let MOCK_ALIAS_STATUS_ERROR = false
 
 /** true = "Re-generate Link" and "Cancel Process" fail with the red error toast. */
-export let MOCK_INVITE_ERROR = false
+export let MOCK_INVITE_ERROR = true
 
 /** true = "Create Alias" on Step 3 fails. */
 export let MOCK_ALIAS_CREATE_ERROR = false

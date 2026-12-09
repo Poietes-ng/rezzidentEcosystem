@@ -12,6 +12,7 @@ export interface ToastProps {
   duration?: number
   className?: string
   variant?: ToastVariant
+  resetKey?: number
 }
 
 export function Toast({
@@ -21,6 +22,7 @@ export function Toast({
   duration = 3500,
   className,
   variant = 'success',
+  resetKey = 0,
 }: ToastProps): ReactNode {
   useEffect(() => {
     if (!open) return
@@ -32,7 +34,7 @@ export function Toast({
     return () => {
       clearTimeout(timer)
     }
-  }, [open, onClose, duration])
+  }, [open, onClose, duration, message, resetKey])
 
   if (!open || typeof document === 'undefined') return null
 

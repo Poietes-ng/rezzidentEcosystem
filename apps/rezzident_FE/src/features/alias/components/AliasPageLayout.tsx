@@ -1,5 +1,6 @@
 import { useNavigate, useRouter } from '@tanstack/react-router'
 import type { ReactNode } from 'react'
+import { cn } from '#/shared/utils/cn'
 
 export interface AliasPageLayoutProps {
   title: string
@@ -41,13 +42,13 @@ export function AliasPageLayout({
               type="button"
               onClick={handleBack}
               aria-label="Back"
-              className="text-actionDark hover:bg-stoneEdge/20 focus-visible:ring-actionDark absolute left-0 flex h-10 w-10 items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none"
+              className={cn(
+                'text-actionDark hover:bg-stoneEdge/20 focus-visible:ring-actionDark absolute left-0 flex h-10 w-11 items-center rounded-full pr-3 pl-2 transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                !title && 'top-0.5',
+              )}
             >
-              <span
-                className="material-symbols-outlined text-[26px] font-medium"
-                aria-hidden="true"
-              >
-                chevron_left
+              <span className="material-symbols-outlined text-[24px]" aria-hidden="true">
+                arrow_back_ios_new
               </span>
             </button>
             {title ? (

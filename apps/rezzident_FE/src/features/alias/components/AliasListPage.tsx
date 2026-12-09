@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link, useRouter } from '@tanstack/react-router'
 import { useAliases } from '../hooks/useAliases'
+import { useToastState } from '../hooks/useToastState'
 import { AliasEmptyState } from './AliasEmptyState'
 import { AliasMemberRow } from './AliasMemberRow'
 import { AliasPageLayout } from './AliasPageLayout'
@@ -9,12 +10,13 @@ import { PrimaryAccountCard } from './PrimaryAccountCard'
 import { WhatIsAliasModal } from './WhatIsAliasModal'
 import type { ReactNode } from 'react'
 import { cn } from '#/shared/utils/cn'
-import { AlertCard, Card } from '#/shared/components/ui'
+import { AlertCard, Card, Toast } from '#/shared/components/ui'
 
 export function AliasListPage(): ReactNode {
   const router = useRouter()
   const { data, isLoading, isError, refetch } = useAliases()
   const [isModalOpen, setIsModalOpen] = useState(false)
+  const toast = useToastState({ consumeQueued: true })
 
   const members = data?.members ?? []
   const isEmpty = !isLoading && !isError && members.length === 0
@@ -27,6 +29,13 @@ export function AliasListPage(): ReactNode {
       isLoadingUnit={isLoading}
       onBack={() => router.history.back()}
     >
+      <Toast
+        open={toast.open}
+        onClose={toast.close}
+        message={toast.message}
+        variant={toast.variant}
+        resetKey={toast.resetKey}
+      />
       {/* ── Page Content ── */}
       <div className="flex flex-1 flex-col gap-[16px]">
         {/* Error Banner if fetch failed */}

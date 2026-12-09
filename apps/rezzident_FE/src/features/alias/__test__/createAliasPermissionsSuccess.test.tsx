@@ -195,6 +195,7 @@ describe('CreateAliasPage — Phase 3 (Step 3 of 3 & Success)', () => {
     render(<CreateAliasSuccessStep inviteCode="ali7829" onDone={onDone} />)
 
     expect(screen.getByText('rezzident.app/alias/ali7829')).toBeDefined()
+    expect(screen.getByText('link_2')).toBeDefined()
     expect(screen.getByText('Link expires in 24 hours')).toBeDefined()
 
     // Copy button switches to Copied and shows Link Copied toast

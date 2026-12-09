@@ -112,6 +112,12 @@ describe('CreateAliasPage — Phase 1 (Step 1 of 3)', () => {
     const phoneInput = screen.getByLabelText('Phone Number')
     const continueBtn = screen.getByRole('button', { name: 'Continue' })
 
+    // Resting and filled underline variables use mutedOlive (#C0BAB0), focus uses actionYellow
+    expect(firstNameInput.style.getPropertyValue('--inp-border')).toBe('#C0BAB0')
+    expect(firstNameInput.style.getPropertyValue('--inp-filled-border')).toBe('#C0BAB0')
+    expect(phoneInput.parentElement?.className).toContain('border-b-mutedOlive')
+    expect(phoneInput.parentElement?.className).toContain('focus-within:border-b-actionYellow')
+
     fireEvent.change(firstNameInput, { target: { value: 'Adaeze' } })
     expect(continueBtn.hasAttribute('disabled')).toBe(true)
 
@@ -119,6 +125,7 @@ describe('CreateAliasPage — Phase 1 (Step 1 of 3)', () => {
     expect(continueBtn.hasAttribute('disabled')).toBe(true)
 
     fireEvent.change(phoneInput, { target: { value: '801' } })
+    expect(phoneInput.parentElement?.className).toContain('border-b-mutedOlive')
     expect(continueBtn.hasAttribute('disabled')).toBe(false)
     expect(continueBtn.getAttribute('aria-disabled')).toBe('false')
   })

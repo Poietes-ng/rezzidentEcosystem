@@ -232,7 +232,9 @@ describe('CreateAliasPage — Phase 2 (Step 2 of 3: Relationship)', () => {
 
     expect(screen.getByRole('heading', { name: 'Enter custom relationship' })).toBeDefined()
     expect(screen.getByText('Describe how this alias is related to you')).toBeDefined()
-    expect(screen.getByPlaceholderText('e.g. Driver, Nanny, Guardian')).toBeDefined()
+    const customInput = screen.getByPlaceholderText('e.g. Driver, Nanny, Guardian')
+    expect(customInput.style.getPropertyValue('--inp-border')).toBe('#C0BAB0')
+    expect(customInput.style.getPropertyValue('--inp-filled-border')).toBe('#C0BAB0')
     expect(screen.getByRole('button', { name: 'Continue' }).hasAttribute('disabled')).toBe(true)
 
     rerender(

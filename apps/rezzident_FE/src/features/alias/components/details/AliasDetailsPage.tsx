@@ -154,6 +154,7 @@ export function AliasDetailsPage(): ReactNode {
         onClose={toast.hide}
         message={toast.message}
         variant={toast.variant}
+        resetKey={toast.resetKey}
       />
     </AliasPageLayout>
   )

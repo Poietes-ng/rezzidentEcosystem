@@ -23,12 +23,12 @@ export function InviteLinkField({
       <div className="flex min-w-0 flex-1 items-center gap-2.5">
         <span
           className={cn(
-            'material-symbols-outlined shrink-0 text-[20px]',
+            'material-symbols-outlined shrink-0 text-[24px]',
             isExpired ? 'text-errorRed' : 'text-actionDark',
           )}
           aria-hidden="true"
         >
-          link
+          link_2
         </span>
         <span
           className={cn(

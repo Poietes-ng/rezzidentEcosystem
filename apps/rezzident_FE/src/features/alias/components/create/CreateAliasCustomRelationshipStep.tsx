@@ -55,7 +55,8 @@ export function CreateAliasCustomRelationshipStep({
           filled={isValid}
           inputStyle={{
             placeholderTransform: 'none',
-            borderColor: colors.stoneEdge,
+            borderColor: colors.mutedOlive,
+            filledBorderColor: colors.mutedOlive,
           }}
         />
       </div>

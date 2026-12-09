@@ -63,7 +63,7 @@ export function CreateAliasRelationshipStep({
           <SelectTrigger
             id="alias-relationship-select"
             aria-labelledby="alias-relationship-label"
-            className="border-b-stoneEdge data-[placeholder]:border-b-stoneEdge data-[placeholder]:text-slateGray"
+            className="border-b-mutedOlive data-[placeholder]:border-b-mutedOlive data-[placeholder]:text-slateGray"
           >
             <SelectValue placeholder="Select relationship">{relationship || undefined}</SelectValue>
           </SelectTrigger>

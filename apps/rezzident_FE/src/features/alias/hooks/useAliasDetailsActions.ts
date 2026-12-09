@@ -4,7 +4,7 @@ import { useCallback, useRef, useState } from 'react'
 import { aliasKeys } from '../api/aliasKeys'
 import { cancelInvite, regenerateInvite } from '../api/aliasQueries'
 import { useAliasLifecycle } from './useAliasLifecycle'
-import { useToastState } from './useToastState'
+import { queuePendingToast, useToastState } from './useToastState'
 import type { ActiveModalType } from '../constants/confirmModals'
 import type { AliasDetailsData, AliasPermissions } from '../types/alias.types'
 import type { UseToastStateReturn } from './useToastState'
@@ -91,22 +91,15 @@ export function useAliasDetailsActions({
 
   const runLifecycleAction = useCallback(
     async (
-      actionFn: () => Promise<void>,
-      options?: {
-        onSuccess?: () => void
-        onFailure?: () => void
-        successToast?: string
-      },
+      actionFn: () => Promise<unknown>,
+      options?: { onSuccess?: () => void; onFailure?: () => void; successToast?: string },
     ): Promise<void> => {
       if (isSubmitting || !aliasId) return
-
       try {
         await actionFn()
         setActiveModal(null)
         options?.onSuccess?.()
-        if (options?.successToast) {
-          toast.show(options.successToast, 'success')
-        }
+        if (options?.successToast) toast.show(options.successToast, 'success')
       } catch {
         setActiveModal(null)
         options?.onFailure?.()
@@ -122,43 +115,44 @@ export function useAliasDetailsActions({
         const updated = await update(aliasId, draft)
         setSaved(updated.permissions)
       },
-      {
-        onFailure: () => resetDraft(),
-        successToast: 'Permissions updated',
-      },
+      { onFailure: () => resetDraft(), successToast: 'Permissions updated' },
     )
   }, [aliasId, draft, resetDraft, runLifecycleAction, setSaved, update])
 
   const handleDeactivate = useCallback(async (): Promise<void> => {
-    await runLifecycleAction(async () => {
-      await deactivate(aliasId)
-    })
+    await runLifecycleAction(() => deactivate(aliasId), { successToast: 'Alias deactivated' })
   }, [aliasId, deactivate, runLifecycleAction])
 
   const handleReactivate = useCallback(async (): Promise<void> => {
-    await runLifecycleAction(async () => {
-      await reactivate(aliasId)
-    })
+    await runLifecycleAction(() => reactivate(aliasId), { successToast: 'Alias reactivated' })
   }, [aliasId, reactivate, runLifecycleAction])
 
   const handleDelete = useCallback(async (): Promise<void> => {
-    await runLifecycleAction(async () => {
-      await remove(aliasId)
-      void navigate({ to: '/alias' })
-    })
+    await runLifecycleAction(
+      async () => {
+        await remove(aliasId)
+        queuePendingToast('Alias deleted', 'success')
+        void navigate({ to: '/alias' })
+      },
+      { successToast: 'Alias deleted' },
+    )
   }, [aliasId, navigate, remove, runLifecycleAction])
 
   const handleCancelInvite = useCallback(async (): Promise<void> => {
-    await runLifecycleAction(async () => {
-      if (isInvitingRef.current) return
-      isInvitingRef.current = true
-      try {
-        await cancelMutation.mutateAsync(aliasId)
-        void navigate({ to: '/alias' })
-      } finally {
-        isInvitingRef.current = false
-      }
-    })
+    await runLifecycleAction(
+      async () => {
+        if (isInvitingRef.current) return
+        isInvitingRef.current = true
+        try {
+          await cancelMutation.mutateAsync(aliasId)
+          queuePendingToast('Alias deleted', 'success')
+          void navigate({ to: '/alias' })
+        } finally {
+          isInvitingRef.current = false
+        }
+      },
+      { successToast: 'Alias deleted' },
+    )
   }, [aliasId, cancelMutation, navigate, runLifecycleAction])
 
   const handleRegenerateInvite = useCallback(async (): Promise<void> => {
@@ -172,22 +166,15 @@ export function useAliasDetailsActions({
           isInvitingRef.current = false
         }
       },
-      {
-        successToast: 'New invite link generated',
-      },
+      { successToast: 'New invite link generated' },
     )
   }, [aliasId, regenerateMutation, runLifecycleAction])
 
   const handleConfirmModal = useCallback(async (): Promise<void> => {
-    if (activeModal === 'deactivate') {
-      await handleDeactivate()
-    } else if (activeModal === 'reactivate') {
-      await handleReactivate()
-    } else if (activeModal === 'delete') {
-      await handleDelete()
-    } else if (activeModal === 'cancel-invite') {
-      await handleCancelInvite()
-    }
+    if (activeModal === 'deactivate') await handleDeactivate()
+    else if (activeModal === 'reactivate') await handleReactivate()
+    else if (activeModal === 'delete') await handleDelete()
+    else if (activeModal === 'cancel-invite') await handleCancelInvite()
   }, [activeModal, handleCancelInvite, handleDeactivate, handleDelete, handleReactivate])
 
   return {

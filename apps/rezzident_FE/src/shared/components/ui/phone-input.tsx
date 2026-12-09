@@ -16,7 +16,7 @@ export function PhoneInput({
   value,
   defaultValue,
   error = false,
-  filled,
+  filled: _filled,
   disabled = false,
   prefix = '+234',
   placeholder = 'Enter phone number',
@@ -24,8 +24,6 @@ export function PhoneInput({
   wrapperClassName,
   ...props
 }: PhoneInputProps): ReactNode {
-  const isFilled = filled ?? Boolean(value || defaultValue)
-
   return (
     <div
       className={cn(
@@ -33,9 +31,7 @@ export function PhoneInput({
         disabled && 'cursor-not-allowed opacity-50',
         error
           ? 'border-b-errorRed focus-within:border-b-errorRed'
-          : isFilled
-            ? 'border-b-actionDark focus-within:border-b-actionYellow'
-            : 'border-b-stoneEdge focus-within:border-b-actionYellow',
+          : 'border-b-mutedOlive focus-within:border-b-actionYellow',
         wrapperClassName,
       )}
     >

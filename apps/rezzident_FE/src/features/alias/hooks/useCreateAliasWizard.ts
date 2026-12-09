@@ -1,17 +1,15 @@
-import { useEffect, useRef, useState } from 'react'
-import { useNavigate } from '@tanstack/react-router'
+import { useRef, useState } from 'react'
 import {
   DEFAULT_CREATE_PERMISSIONS,
-  MAX_ALIAS_LIMIT,
   NAME_ERROR_MESSAGE,
   PHONE_INVALID_MESSAGE,
   PHONE_REGISTERED_MESSAGE,
   getLogicalStep,
 } from '../constants/createWizard'
 import { isValidAliasPhone, sanitizeAliasPhoneDigits } from '../utils/aliasPhone'
-import { useAliases } from './useAliases'
 import { useCheckAliasPhone } from './useCheckAliasPhone'
 import { useCreateAlias } from './useCreateAlias'
+import { useCreateWizardNavigation } from './useCreateWizardNavigation'
 import type { CreateWizardSubStep, UseCreateAliasWizardReturn } from '../constants/createWizard'
 import type { AliasMember, AliasPermissions } from '../types/alias.types'
 
@@ -19,8 +17,6 @@ export type { CreateWizardSubStep, UseCreateAliasWizardReturn }
 export { getLogicalStep }
 
 export function useCreateAliasWizard(): UseCreateAliasWizardReturn {
-  const navigate = useNavigate()
-  const { data: aliasListData } = useAliases(false)
   const { checkPhone, isCheckingPhone } = useCheckAliasPhone()
   const { createAliasAccount, isCreatingAlias } = useCreateAlias()
 
@@ -42,39 +38,12 @@ export function useCreateAliasWizard(): UseCreateAliasWizardReturn {
   const isSubmittingRef = useRef(false)
   const hasCreatedRef = useRef(false)
 
-  useEffect(() => {
-    if (
-      subStep !== 'success' &&
-      !hasCreatedRef.current &&
-      aliasListData &&
-      aliasListData.members.length >= MAX_ALIAS_LIMIT
-    ) {
-      void navigate({ to: '/alias', replace: true })
-    }
-  }, [aliasListData, navigate, subStep])
-
-  useEffect(() => {
-    if (subStep !== 'success' || typeof window === 'undefined') return
-    const onPopState = (): void => {
-      void navigate({ to: '/alias', replace: true })
-    }
-    window.addEventListener('popstate', onPopState)
-    return () => window.removeEventListener('popstate', onPopState)
-  }, [navigate, subStep])
-
-  function handleDone(): void {
-    void navigate({ to: '/alias', replace: true })
-  }
-
-  function handleBack(): void {
-    if (subStep === 'success') return handleDone()
-    if (subStep === 'permissions') {
-      return setSubStep(usedCustomRelationship ? 'custom-relationship' : 'relationship')
-    }
-    if (subStep === 'custom-relationship') return setSubStep('relationship')
-    if (subStep === 'relationship') return setSubStep('name')
-    void navigate({ to: '/alias' })
-  }
+  const { handleDone, handleBack } = useCreateWizardNavigation({
+    subStep,
+    usedCustomRelationship,
+    hasCreatedRef,
+    setSubStep,
+  })
 
   function handleFirstNameChange(value: string): void {
     setFirstName(value)

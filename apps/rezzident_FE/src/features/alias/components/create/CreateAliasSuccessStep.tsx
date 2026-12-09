@@ -12,7 +12,7 @@ export function CreateAliasSuccessStep({
   onDone,
 }: CreateAliasSuccessStepProps): ReactNode {
   const headingRef = useRef<HTMLHeadingElement>(null)
-  const { open, message, variant, show, close } = useToastState()
+  const { open, message, variant, resetKey, show, close } = useToastState()
 
   const { copied, isSharing, handleCopy, handleShare } = useInviteLink({
     code: inviteCode,
@@ -26,7 +26,7 @@ export function CreateAliasSuccessStep({
 
   return (
     <div className="flex flex-1 flex-col pt-4">
-      <Toast open={open} message={message} variant={variant} onClose={close} />
+      <Toast open={open} message={message} variant={variant} resetKey={resetKey} onClose={close} />
 
       {/* Big Green Check */}
       <div className="flex flex-col items-center">
@@ -82,11 +82,11 @@ export function CreateAliasSuccessStep({
           buttonStyle={{
             bgColor: colors.lightCream,
             textColor: colors.actionDark,
-            borderColor: colors.chatArea,
+            borderColor: colors.stoneEdge,
             hoverBgColor: colors.offWhite,
-            pressedBgColor: colors.chatArea,
+            pressedBgColor: colors.offWhite,
           }}
-          className="w-full text-[16px] font-semibold"
+          className="border-stoneEdge/40 hover:border-stoneEdge/40 active:border-stoneEdge/40 w-full text-[16px] font-semibold"
         >
           Share Code
         </Button>
