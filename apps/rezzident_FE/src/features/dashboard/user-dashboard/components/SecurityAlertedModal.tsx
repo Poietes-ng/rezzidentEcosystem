@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 import type { PanicResult } from '#/features/dashboard/user-dashboard/types/home.types'
-import { Modal } from '#/shared/components/ui'
+import { Button, Modal } from '#/shared/components/ui'
 
 export interface SecurityAlertedModalProps {
   open: boolean
@@ -121,12 +121,20 @@ export function SecurityAlertedModal({
         </div>
 
         {/* Call Action Button */}
-        <a
-          href={telHref}
-          className="bg-actionDark font-dmsans hover:bg-actionDarkHover active:bg-actionDarkPressed mt-6 flex h-[52px] w-full items-center justify-center rounded-[14px] text-[16px] font-semibold text-white transition-all duration-150 active:scale-[0.98]"
+        <Button
+          asChild
+          variant="primary"
+          className="mt-6 w-full"
+          buttonStyle={{
+            height: '52px',
+            minHeight: '52px',
+            radius: '14px',
+            fontSize: '16px',
+            fontWeight: '600',
+          }}
         >
-          Call Estate Security
-        </a>
+          <a href={telHref}>Call Estate Security</a>
+        </Button>
 
         {/* Subtext Dial Pad Note */}
         <p className="font-dmsans text-warmGray mt-4 text-center text-[12px]">

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import type { WhatIsAliasModalProps } from '../types/alias.types'
-import { Modal } from '#/shared/components/ui'
+import { Button, Modal } from '#/shared/components/ui'
 
 export function WhatIsAliasModal({ open, onClose }: WhatIsAliasModalProps): ReactNode {
   return (
@@ -35,13 +35,20 @@ export function WhatIsAliasModal({ open, onClose }: WhatIsAliasModalProps): Reac
         </p>
 
         {/* Done Button */}
-        <button
-          type="button"
+        <Button
+          variant="primary"
           onClick={onClose}
-          className="bg-actionDark hover:bg-actionDarkHover active:bg-actionDarkPressed font-dmsans text-body-base focus-visible:ring-actionDark mt-2 flex w-full items-center justify-center rounded-xl py-3.5 font-semibold text-white shadow-xs transition-colors focus-visible:ring-2 focus-visible:outline-none"
+          className="mt-2 w-full"
+          buttonStyle={{
+            height: '52px',
+            minHeight: '52px',
+            radius: '12px',
+            fontSize: '16px',
+            fontWeight: '600',
+          }}
         >
           Done
-        </button>
+        </Button>
       </div>
     </Modal>
   )

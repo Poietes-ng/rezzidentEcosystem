@@ -159,4 +159,4 @@ export type {
   CreateAliasPermissionsStepProps,
   CreateAliasRelationshipStepProps,
   CreateAliasSuccessStepProps,
-} from './createAlias.types'
+} from './create-alias.types'
