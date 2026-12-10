@@ -22,6 +22,8 @@ export { PhoneInput } from './phone-input'
 export type { PhoneInputProps } from './phone-input'
 export { PinInput } from './pin-input'
 export { PollsCard } from './poll-card'
+export { RangeSlider } from './range-slider'
+export type { RangeSliderProps } from './range-slider'
 export { SearchableSelect } from './searchable-select'
 export {
   Select,

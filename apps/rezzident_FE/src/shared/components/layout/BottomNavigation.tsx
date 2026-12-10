@@ -9,6 +9,7 @@ export interface NavTab {
   icon: string
   to?: LinkProps['to'] | (string & {})
   disabled?: boolean
+  badgeCount?: number
 }
 
 export interface BottomNavigationProps {
@@ -51,18 +52,35 @@ export function BottomNavigation({
         // Single active rule: tab's `to` matches current router path
         const isActive = !isTabDisabled && Boolean(tab.to) && currentPath === tab.to
 
+        const badgeLabel =
+          !isTabDisabled && tab.badgeCount && tab.badgeCount > 0
+            ? tab.badgeCount > 99
+              ? '99+'
+              : String(tab.badgeCount)
+            : null
+
         const content = (
           <>
-            <span
-              className={cn(
-                'material-symbols-outlined text-[24px] leading-none transition-colors duration-150',
-                isActive
-                  ? "text-actionDark [font-variation-settings:'FILL'_1]"
-                  : "text-warmGray [font-variation-settings:'FILL'_0]",
+            <span className="relative inline-flex items-center justify-center">
+              <span
+                className={cn(
+                  'material-symbols-outlined text-[24px] leading-none transition-colors duration-150',
+                  isActive
+                    ? "text-actionDark [font-variation-settings:'FILL'_1]"
+                    : "text-warmGray [font-variation-settings:'FILL'_0]",
+                )}
+                aria-hidden="true"
+              >
+                {tab.icon}
+              </span>
+              {badgeLabel && (
+                <span
+                  aria-hidden="true"
+                  className="bg-errorRed font-dmsans absolute -top-1 -right-2 flex h-4 min-w-4 items-center justify-center rounded-full px-1 text-[10px] leading-none font-bold text-white"
+                >
+                  {badgeLabel}
+                </span>
               )}
-              aria-hidden="true"
-            >
-              {tab.icon}
             </span>
             <span
               className={cn(

@@ -97,4 +97,18 @@ describe('BottomNavigation', () => {
 
     expect(handleTabClick).not.toHaveBeenCalled()
   })
+
+  it('renders a badge count when badgeCount > 0 and omits it when 0 or undefined', () => {
+    const tabsWithBadges: NavTab[] = [
+      { id: 'home', label: 'Home', icon: 'home', to: '/user-dashboard', badgeCount: 0 },
+      { id: 'bills', label: 'Bills', icon: 'payments', to: '/bills', badgeCount: 5 },
+      { id: 'forum', label: 'Forum', icon: 'group_work', to: '/forum', badgeCount: 120 },
+    ]
+
+    render(<BottomNavigation tabs={tabsWithBadges} />)
+
+    expect(screen.getByText('5')).toBeDefined()
+    expect(screen.getByText('99+')).toBeDefined()
+    expect(screen.queryByText('0')).toBeNull()
+  })
 })
