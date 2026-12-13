@@ -46,3 +46,34 @@ export interface BillsListResult {
   newCount: number
   totalCount: number
 }
+
+export type ReportCategory = BillTab
+
+export interface GenerateReportParams {
+  category: ReportCategory
+  datePreset: DatePreset
+  from?: string
+  to?: string
+}
+
+export interface GeneratedBillReport {
+  id: string
+  category: ReportCategory
+  dateRangeLabel: string
+  fileSizeLabel: string
+  billCount: number
+  generatedAt: string
+}
+
+export type ExportReportStage =
+  | 'closed'
+  | 'configure'
+  | 'generating'
+  | 'generate-failed'
+  | 'ready'
+  | 'downloading'
+  | 'download-failed'
+  | 'download-success'
+  | 'sending-email'
+  | 'email-failed'
+  | 'email-success'

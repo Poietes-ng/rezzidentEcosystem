@@ -35,6 +35,7 @@ import { Route as AuthenticatedAliasAliasIdRouteImport } from './routes/_authent
 import { Route as AuthenticatedAliasAllRouteImport } from './routes/_authenticated/alias/all'
 import { Route as AuthenticatedAliasCreateRouteImport } from './routes/_authenticated/alias/create'
 import { Route as AuthenticatedBillsIndexRouteImport } from './routes/_authenticated/bills/index'
+import { Route as AuthenticatedBillsBillIdRouteImport } from './routes/_authenticated/bills/$billId'
 import { Route as AppOnboardingGetStartedFindEstateIdRouteImport } from './routes/app/onboarding/get-started/find-estate-id'
 import { Route as AppOnboardingGetStartedNoEstateIdRouteImport } from './routes/app/onboarding/get-started/no-estate-id'
 
@@ -170,6 +171,12 @@ const AuthenticatedBillsIndexRoute = AuthenticatedBillsIndexRouteImport.update({
   path: '/bills/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedBillsBillIdRoute =
+  AuthenticatedBillsBillIdRouteImport.update({
+    id: '/bills/$billId',
+    path: '/bills/$billId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 const AppOnboardingGetStartedFindEstateIdRoute =
   AppOnboardingGetStartedFindEstateIdRouteImport.update({
     id: '/onboarding/get-started/find-estate-id',
@@ -205,6 +212,7 @@ export interface FileRoutesByFullPath {
   '/alias/$aliasId': typeof AuthenticatedAliasAliasIdRoute
   '/alias/all': typeof AuthenticatedAliasAllRoute
   '/alias/create': typeof AuthenticatedAliasCreateRoute
+  '/bills/$billId': typeof AuthenticatedBillsBillIdRoute
   '/alias/': typeof AuthenticatedAliasIndexRoute
   '/bills/': typeof AuthenticatedBillsIndexRoute
   '/app/onboarding/get-started/find-estate-id': typeof AppOnboardingGetStartedFindEstateIdRoute
@@ -231,6 +239,7 @@ export interface FileRoutesByTo {
   '/alias/$aliasId': typeof AuthenticatedAliasAliasIdRoute
   '/alias/all': typeof AuthenticatedAliasAllRoute
   '/alias/create': typeof AuthenticatedAliasCreateRoute
+  '/bills/$billId': typeof AuthenticatedBillsBillIdRoute
   '/alias': typeof AuthenticatedAliasIndexRoute
   '/bills': typeof AuthenticatedBillsIndexRoute
   '/app/onboarding/get-started/find-estate-id': typeof AppOnboardingGetStartedFindEstateIdRoute
@@ -262,6 +271,7 @@ export interface FileRoutesById {
   '/_authenticated/alias/$aliasId': typeof AuthenticatedAliasAliasIdRoute
   '/_authenticated/alias/all': typeof AuthenticatedAliasAllRoute
   '/_authenticated/alias/create': typeof AuthenticatedAliasCreateRoute
+  '/_authenticated/bills/$billId': typeof AuthenticatedBillsBillIdRoute
   '/_authenticated/alias/': typeof AuthenticatedAliasIndexRoute
   '/_authenticated/bills/': typeof AuthenticatedBillsIndexRoute
   '/app/onboarding/get-started/find-estate-id': typeof AppOnboardingGetStartedFindEstateIdRoute
@@ -291,6 +301,7 @@ export interface FileRouteTypes {
     | '/alias/$aliasId'
     | '/alias/all'
     | '/alias/create'
+    | '/bills/$billId'
     | '/alias/'
     | '/bills/'
     | '/app/onboarding/get-started/find-estate-id'
@@ -317,6 +328,7 @@ export interface FileRouteTypes {
     | '/alias/$aliasId'
     | '/alias/all'
     | '/alias/create'
+    | '/bills/$billId'
     | '/alias'
     | '/bills'
     | '/app/onboarding/get-started/find-estate-id'
@@ -347,6 +359,7 @@ export interface FileRouteTypes {
     | '/_authenticated/alias/$aliasId'
     | '/_authenticated/alias/all'
     | '/_authenticated/alias/create'
+    | '/_authenticated/bills/$billId'
     | '/_authenticated/alias/'
     | '/_authenticated/bills/'
     | '/app/onboarding/get-started/find-estate-id'
@@ -544,6 +557,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedBillsIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/bills/$billId': {
+      id: '/_authenticated/bills/$billId'
+      path: '/bills/$billId'
+      fullPath: '/bills/$billId'
+      preLoaderRoute: typeof AuthenticatedBillsBillIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/app/onboarding/get-started/find-estate-id': {
       id: '/app/onboarding/get-started/find-estate-id'
       path: '/onboarding/get-started/find-estate-id'
@@ -601,6 +621,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAliasAliasIdRoute: typeof AuthenticatedAliasAliasIdRoute
   AuthenticatedAliasAllRoute: typeof AuthenticatedAliasAllRoute
   AuthenticatedAliasCreateRoute: typeof AuthenticatedAliasCreateRoute
+  AuthenticatedBillsBillIdRoute: typeof AuthenticatedBillsBillIdRoute
   AuthenticatedAliasIndexRoute: typeof AuthenticatedAliasIndexRoute
   AuthenticatedBillsIndexRoute: typeof AuthenticatedBillsIndexRoute
 }
@@ -613,6 +634,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAliasAliasIdRoute: AuthenticatedAliasAliasIdRoute,
   AuthenticatedAliasAllRoute: AuthenticatedAliasAllRoute,
   AuthenticatedAliasCreateRoute: AuthenticatedAliasCreateRoute,
+  AuthenticatedBillsBillIdRoute: AuthenticatedBillsBillIdRoute,
   AuthenticatedAliasIndexRoute: AuthenticatedAliasIndexRoute,
   AuthenticatedBillsIndexRoute: AuthenticatedBillsIndexRoute,
 }

@@ -12,6 +12,7 @@ import type { BillsSearchParams } from '../types/bills.types'
 
 let mockSearchState: BillsSearchParams = {}
 let setMockSearchListener: ((next: BillsSearchParams) => void) | null = null
+const mockNavigateSpy = vi.fn()
 
 vi.mock('@tanstack/react-router', () => ({
   useRouterState: () => ({
@@ -19,9 +20,10 @@ vi.mock('@tanstack/react-router', () => ({
   }),
   useSearch: () => mockSearchState,
   useNavigate: () => {
-    return ({ search }: { search?: BillsSearchParams }) => {
-      if (search) {
-        mockSearchState = { ...search }
+    return (opts: { to?: string; params?: Record<string, string>; search?: BillsSearchParams }) => {
+      mockNavigateSpy(opts)
+      if (opts.search) {
+        mockSearchState = { ...opts.search }
         setMockSearchListener?.(mockSearchState)
       }
     }
@@ -58,6 +60,7 @@ describe('BillsHomePage', () => {
     queryClient = createBillsTestQueryClient()
     mockSearchState = {}
     setMockSearchListener = null
+    mockNavigateSpy.mockClear()
     resetBillsMocks()
     resetBillsStore()
     setBillsQueryDelayMs(0)
@@ -254,6 +257,29 @@ describe('BillsHomePage', () => {
 
     await waitFor(() => {
       expect(screen.getByRole('button', { name: 'Pay ₦12,500 Now' })).toBeDefined()
+    })
+  })
+
+  it('navigates to /bills/$billId on bill CTA click while preserving current search and filter state', async () => {
+    mockSearchState = { tab: 'overdue', q: 'Estate', datePreset: 'last-7-days', maxAmount: 900_000 }
+    const wrapper = createBillsTestQueryWrapper(queryClient)
+    render(<StatefulBillsHomeHarness />, { wrapper })
+
+    await waitFor(() => {
+      expect(screen.getByText('Pay ₦12,500 Now')).toBeDefined()
+    })
+
+    fireEvent.click(screen.getByText('Pay ₦12,500 Now'))
+
+    expect(mockNavigateSpy).toHaveBeenCalledWith({
+      to: '/bills/$billId',
+      params: { billId: 'bill-1' },
+    })
+    expect(mockSearchState).toEqual({
+      tab: 'overdue',
+      q: 'Estate',
+      datePreset: 'last-7-days',
+      maxAmount: 900_000,
     })
   })
 })

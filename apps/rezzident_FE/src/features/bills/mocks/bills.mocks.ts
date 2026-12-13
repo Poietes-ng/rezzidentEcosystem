@@ -1,4 +1,22 @@
-import type { BillsListState, ResidentBill } from '../types/bills.types'
+import type { ResidentBill } from '../types/bills.types'
+
+export {
+  ACTIVE_BILLS_STATE,
+  MOCK_BILLS_ERROR,
+  MOCK_EMAIL_UNVERIFIED,
+  MOCK_PAYMENT_ERROR,
+  MOCK_REPORT_DOWNLOAD_ERROR,
+  MOCK_REPORT_EMAIL_ERROR,
+  MOCK_REPORT_GENERATE_ERROR,
+  resetBillsMocks,
+  setActiveBillsState,
+  setMockBillsError,
+  setMockEmailUnverified,
+  setMockPaymentError,
+  setMockReportDownloadError,
+  setMockReportEmailError,
+  setMockReportGenerateError,
+} from './billsSwitches'
 
 /**
  * Deterministic reference date ("today") for mock date-preset filtering.
@@ -179,22 +197,3 @@ export const MOCK_BILLS: ResidentBill[] = [
     unit: 'Block C, Unit 12',
   },
 ]
-
-/** Preview switch: 'populated' (default) or 'empty' (no bills). */
-export let ACTIVE_BILLS_STATE: BillsListState = 'populated'
-
-/** true = getBills rejects so the error state with Retry renders. */
-export let MOCK_BILLS_ERROR = false
-
-export function setActiveBillsState(state: BillsListState): void {
-  ACTIVE_BILLS_STATE = state
-}
-
-export function setMockBillsError(hasError: boolean): void {
-  MOCK_BILLS_ERROR = hasError
-}
-
-export function resetBillsMocks(): void {
-  ACTIVE_BILLS_STATE = 'populated'
-  MOCK_BILLS_ERROR = false
-}

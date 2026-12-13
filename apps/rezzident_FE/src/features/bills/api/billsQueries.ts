@@ -2,9 +2,10 @@ import {
   ACTIVE_BILLS_STATE,
   MOCK_BILLS_ERROR,
   MOCK_BILLS_REFERENCE_DATE,
+  MOCK_PAYMENT_ERROR,
 } from '../mocks/bills.mocks'
 import { MAX_BILL_AMOUNT } from '../types/bills.types'
-import { readBillsStore } from './billsStore'
+import { getBillFromStore, readBillsStore, updateBillInStore } from './billsStore'
 import type {
   BillFilterState,
   BillsListResult,
@@ -13,7 +14,10 @@ import type {
 } from '../types/bills.types'
 
 const DEFAULT_DELAY_MS = 600
+const DEFAULT_PAYMENT_DELAY_MS = 800
 let queryDelayMs = DEFAULT_DELAY_MS
+let paymentDelayMs = DEFAULT_PAYMENT_DELAY_MS
+let paymentSequence = 1000
 
 export function setBillsQueryDelayMs(ms: number): void {
   queryDelayMs = ms
@@ -21,6 +25,14 @@ export function setBillsQueryDelayMs(ms: number): void {
 
 export function resetBillsQueryDelayMs(): void {
   queryDelayMs = DEFAULT_DELAY_MS
+}
+
+export function setBillsPaymentDelayMs(ms: number): void {
+  paymentDelayMs = ms
+}
+
+export function resetBillsPaymentDelayMs(): void {
+  paymentDelayMs = DEFAULT_PAYMENT_DELAY_MS
 }
 
 function wait(ms: number): Promise<void> {
@@ -95,3 +107,55 @@ export async function getBills(filters: BillFilterState): Promise<BillsListResul
     totalCount: allBills.length,
   }
 }
+
+export async function getBillById(billId: string): Promise<ResidentBill | null> {
+  await wait(queryDelayMs)
+
+  if (MOCK_BILLS_ERROR) {
+    throw new Error('Failed to fetch bill details')
+  }
+
+  if (ACTIVE_BILLS_STATE === 'empty' || !billId) {
+    return null
+  }
+
+  return getBillFromStore(billId)
+}
+
+export async function payBill(billId: string): Promise<ResidentBill> {
+  await wait(paymentDelayMs)
+
+  if (MOCK_PAYMENT_ERROR) {
+    throw new Error('Payment failed')
+  }
+
+  paymentSequence += 1
+  const nowIso = new Date().toISOString()
+  const dateStamp = nowIso.slice(0, 10).replace(/-/g, '')
+  const transactionId = `RZD-TXN-${dateStamp}${paymentSequence}`
+
+  const updated = updateBillInStore(billId, (bill) => ({
+    ...bill,
+    status: 'paid',
+    overdueDays: undefined,
+    paidAt: nowIso,
+    transactionId,
+    paymentMethod: 'Paystack (Card)',
+  }))
+
+  if (!updated) {
+    throw new Error('Bill not found')
+  }
+
+  return updated
+}
+
+export {
+  countMatchingBillsForReport,
+  downloadBillReport,
+  generateBillReport,
+  isReportEmailUnverified,
+  resetBillsReportDelayMs,
+  sendBillReportEmail,
+  setBillsReportDelayMs,
+} from './billsReportQueries'
