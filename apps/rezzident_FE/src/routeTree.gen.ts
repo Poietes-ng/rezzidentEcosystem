@@ -19,10 +19,18 @@ import { Route as publicIndexRouteImport } from './routes/(public)/index'
 import { Route as publicAboutRouteImport } from './routes/(public)/about'
 import { Route as publicHomeRouteImport } from './routes/(public)/home'
 import { Route as AuthenticatedProfileRouteImport } from './routes/_authenticated/profile'
+import { Route as AuthenticatedVisitorsRouteRouteImport } from './routes/_authenticated/visitors/route'
+import { Route as AuthenticatedVouchRouteRouteImport } from './routes/_authenticated/vouch/route'
 import { Route as AppIndexRouteImport } from './routes/app/index'
 import { Route as AppJoinRouteImport } from './routes/app/join'
 import { Route as AppSplashRouteImport } from './routes/app/splash'
 import { Route as AppWelcomeRouteImport } from './routes/app/welcome'
+import { Route as AuthenticatedVisitorsGenerateRouteImport } from './routes/_authenticated/visitors/generate'
+import { Route as AuthenticatedVisitorsScheduleRouteImport } from './routes/_authenticated/visitors/schedule'
+import { Route as AuthenticatedVouchIndexRouteImport } from './routes/_authenticated/vouch/index'
+import { Route as AuthenticatedVouchVouchIdRouteImport } from './routes/_authenticated/vouch/$vouchId'
+import { Route as AuthenticatedVouchHistoryRouteImport } from './routes/_authenticated/vouch/history'
+import { Route as AuthenticatedVouchPreviewCodeRouteImport } from './routes/_authenticated/vouch/preview.$code'
 
 const authRouteRoute = authRouteRouteImport.update({
   id: '/(auth)',
@@ -72,6 +80,17 @@ const AuthenticatedProfileRoute = AuthenticatedProfileRouteImport.update({
   path: '/profile',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedVisitorsRouteRoute =
+  AuthenticatedVisitorsRouteRouteImport.update({
+    id: '/visitors',
+    path: '/visitors',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedVouchRouteRoute = AuthenticatedVouchRouteRouteImport.update({
+  id: '/vouch',
+  path: '/vouch',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AppIndexRoute = AppIndexRouteImport.update({
   id: '/',
   path: '/',
@@ -92,10 +111,47 @@ const AppWelcomeRoute = AppWelcomeRouteImport.update({
   path: '/welcome',
   getParentRoute: () => AppRouteRoute,
 } as any)
+const AuthenticatedVisitorsGenerateRoute =
+  AuthenticatedVisitorsGenerateRouteImport.update({
+    id: '/generate',
+    path: '/generate',
+    getParentRoute: () => AuthenticatedVisitorsRouteRoute,
+  } as any)
+const AuthenticatedVisitorsScheduleRoute =
+  AuthenticatedVisitorsScheduleRouteImport.update({
+    id: '/schedule',
+    path: '/schedule',
+    getParentRoute: () => AuthenticatedVisitorsRouteRoute,
+  } as any)
+const AuthenticatedVouchIndexRoute = AuthenticatedVouchIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AuthenticatedVouchRouteRoute,
+} as any)
+const AuthenticatedVouchVouchIdRoute =
+  AuthenticatedVouchVouchIdRouteImport.update({
+    id: '/$vouchId',
+    path: '/$vouchId',
+    getParentRoute: () => AuthenticatedVouchRouteRoute,
+  } as any)
+const AuthenticatedVouchHistoryRoute =
+  AuthenticatedVouchHistoryRouteImport.update({
+    id: '/history',
+    path: '/history',
+    getParentRoute: () => AuthenticatedVouchRouteRoute,
+  } as any)
+const AuthenticatedVouchPreviewCodeRoute =
+  AuthenticatedVouchPreviewCodeRouteImport.update({
+    id: '/preview/$code',
+    path: '/preview/$code',
+    getParentRoute: () => AuthenticatedVouchRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof publicIndexRoute
   '/app': typeof AppRouteRouteWithChildren
+  '/visitors': typeof AuthenticatedVisitorsRouteRouteWithChildren
+  '/vouch': typeof AuthenticatedVouchRouteRouteWithChildren
   '/registration': typeof authRegistrationRoute
   '/registration-criteria': typeof authRegistrationCriteriaRoute
   '/about': typeof publicAboutRoute
@@ -105,9 +161,16 @@ export interface FileRoutesByFullPath {
   '/app/splash': typeof AppSplashRoute
   '/app/welcome': typeof AppWelcomeRoute
   '/app/': typeof AppIndexRoute
+  '/visitors/generate': typeof AuthenticatedVisitorsGenerateRoute
+  '/visitors/schedule': typeof AuthenticatedVisitorsScheduleRoute
+  '/vouch/$vouchId': typeof AuthenticatedVouchVouchIdRoute
+  '/vouch/history': typeof AuthenticatedVouchHistoryRoute
+  '/vouch/': typeof AuthenticatedVouchIndexRoute
+  '/vouch/preview/$code': typeof AuthenticatedVouchPreviewCodeRoute
 }
 export interface FileRoutesByTo {
   '/': typeof publicIndexRoute
+  '/visitors': typeof AuthenticatedVisitorsRouteRouteWithChildren
   '/registration': typeof authRegistrationRoute
   '/registration-criteria': typeof authRegistrationCriteriaRoute
   '/about': typeof publicAboutRoute
@@ -117,6 +180,12 @@ export interface FileRoutesByTo {
   '/app/splash': typeof AppSplashRoute
   '/app/welcome': typeof AppWelcomeRoute
   '/app': typeof AppIndexRoute
+  '/visitors/generate': typeof AuthenticatedVisitorsGenerateRoute
+  '/visitors/schedule': typeof AuthenticatedVisitorsScheduleRoute
+  '/vouch/$vouchId': typeof AuthenticatedVouchVouchIdRoute
+  '/vouch/history': typeof AuthenticatedVouchHistoryRoute
+  '/vouch': typeof AuthenticatedVouchIndexRoute
+  '/vouch/preview/$code': typeof AuthenticatedVouchPreviewCodeRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -124,6 +193,8 @@ export interface FileRoutesById {
   '/(public)': typeof publicRouteRouteWithChildren
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/app': typeof AppRouteRouteWithChildren
+  '/_authenticated/visitors': typeof AuthenticatedVisitorsRouteRouteWithChildren
+  '/_authenticated/vouch': typeof AuthenticatedVouchRouteRouteWithChildren
   '/(auth)/registration': typeof authRegistrationRoute
   '/(auth)/registration-criteria': typeof authRegistrationCriteriaRoute
   '/(public)/about': typeof publicAboutRoute
@@ -134,12 +205,20 @@ export interface FileRoutesById {
   '/app/welcome': typeof AppWelcomeRoute
   '/(public)/': typeof publicIndexRoute
   '/app/': typeof AppIndexRoute
+  '/_authenticated/visitors/generate': typeof AuthenticatedVisitorsGenerateRoute
+  '/_authenticated/visitors/schedule': typeof AuthenticatedVisitorsScheduleRoute
+  '/_authenticated/vouch/$vouchId': typeof AuthenticatedVouchVouchIdRoute
+  '/_authenticated/vouch/history': typeof AuthenticatedVouchHistoryRoute
+  '/_authenticated/vouch/': typeof AuthenticatedVouchIndexRoute
+  '/_authenticated/vouch/preview/$code': typeof AuthenticatedVouchPreviewCodeRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
     | '/app'
+    | '/visitors'
+    | '/vouch'
     | '/registration'
     | '/registration-criteria'
     | '/about'
@@ -149,9 +228,16 @@ export interface FileRouteTypes {
     | '/app/splash'
     | '/app/welcome'
     | '/app/'
+    | '/visitors/generate'
+    | '/visitors/schedule'
+    | '/vouch/$vouchId'
+    | '/vouch/history'
+    | '/vouch/'
+    | '/vouch/preview/$code'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/visitors'
     | '/registration'
     | '/registration-criteria'
     | '/about'
@@ -161,12 +247,20 @@ export interface FileRouteTypes {
     | '/app/splash'
     | '/app/welcome'
     | '/app'
+    | '/visitors/generate'
+    | '/visitors/schedule'
+    | '/vouch/$vouchId'
+    | '/vouch/history'
+    | '/vouch'
+    | '/vouch/preview/$code'
   id:
     | '__root__'
     | '/(auth)'
     | '/(public)'
     | '/_authenticated'
     | '/app'
+    | '/_authenticated/visitors'
+    | '/_authenticated/vouch'
     | '/(auth)/registration'
     | '/(auth)/registration-criteria'
     | '/(public)/about'
@@ -177,6 +271,12 @@ export interface FileRouteTypes {
     | '/app/welcome'
     | '/(public)/'
     | '/app/'
+    | '/_authenticated/visitors/generate'
+    | '/_authenticated/visitors/schedule'
+    | '/_authenticated/vouch/$vouchId'
+    | '/_authenticated/vouch/history'
+    | '/_authenticated/vouch/'
+    | '/_authenticated/vouch/preview/$code'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -258,6 +358,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedProfileRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/visitors': {
+      id: '/_authenticated/visitors'
+      path: '/visitors'
+      fullPath: '/visitors'
+      preLoaderRoute: typeof AuthenticatedVisitorsRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/vouch': {
+      id: '/_authenticated/vouch'
+      path: '/vouch'
+      fullPath: '/vouch'
+      preLoaderRoute: typeof AuthenticatedVouchRouteRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/app/': {
       id: '/app/'
       path: '/'
@@ -285,6 +399,48 @@ declare module '@tanstack/react-router' {
       fullPath: '/app/welcome'
       preLoaderRoute: typeof AppWelcomeRouteImport
       parentRoute: typeof AppRouteRoute
+    }
+    '/_authenticated/visitors/generate': {
+      id: '/_authenticated/visitors/generate'
+      path: '/generate'
+      fullPath: '/visitors/generate'
+      preLoaderRoute: typeof AuthenticatedVisitorsGenerateRouteImport
+      parentRoute: typeof AuthenticatedVisitorsRouteRoute
+    }
+    '/_authenticated/visitors/schedule': {
+      id: '/_authenticated/visitors/schedule'
+      path: '/schedule'
+      fullPath: '/visitors/schedule'
+      preLoaderRoute: typeof AuthenticatedVisitorsScheduleRouteImport
+      parentRoute: typeof AuthenticatedVisitorsRouteRoute
+    }
+    '/_authenticated/vouch/': {
+      id: '/_authenticated/vouch/'
+      path: '/'
+      fullPath: '/vouch/'
+      preLoaderRoute: typeof AuthenticatedVouchIndexRouteImport
+      parentRoute: typeof AuthenticatedVouchRouteRoute
+    }
+    '/_authenticated/vouch/$vouchId': {
+      id: '/_authenticated/vouch/$vouchId'
+      path: '/$vouchId'
+      fullPath: '/vouch/$vouchId'
+      preLoaderRoute: typeof AuthenticatedVouchVouchIdRouteImport
+      parentRoute: typeof AuthenticatedVouchRouteRoute
+    }
+    '/_authenticated/vouch/history': {
+      id: '/_authenticated/vouch/history'
+      path: '/history'
+      fullPath: '/vouch/history'
+      preLoaderRoute: typeof AuthenticatedVouchHistoryRouteImport
+      parentRoute: typeof AuthenticatedVouchRouteRoute
+    }
+    '/_authenticated/vouch/preview/$code': {
+      id: '/_authenticated/vouch/preview/$code'
+      path: '/preview/$code'
+      fullPath: '/vouch/preview/$code'
+      preLoaderRoute: typeof AuthenticatedVouchPreviewCodeRouteImport
+      parentRoute: typeof AuthenticatedVouchRouteRoute
     }
   }
 }
@@ -319,11 +475,51 @@ const publicRouteRouteWithChildren = publicRouteRoute._addFileChildren(
   publicRouteRouteChildren,
 )
 
+interface AuthenticatedVisitorsRouteRouteChildren {
+  AuthenticatedVisitorsGenerateRoute: typeof AuthenticatedVisitorsGenerateRoute
+  AuthenticatedVisitorsScheduleRoute: typeof AuthenticatedVisitorsScheduleRoute
+}
+
+const AuthenticatedVisitorsRouteRouteChildren: AuthenticatedVisitorsRouteRouteChildren =
+  {
+    AuthenticatedVisitorsGenerateRoute: AuthenticatedVisitorsGenerateRoute,
+    AuthenticatedVisitorsScheduleRoute: AuthenticatedVisitorsScheduleRoute,
+  }
+
+const AuthenticatedVisitorsRouteRouteWithChildren =
+  AuthenticatedVisitorsRouteRoute._addFileChildren(
+    AuthenticatedVisitorsRouteRouteChildren,
+  )
+
+interface AuthenticatedVouchRouteRouteChildren {
+  AuthenticatedVouchVouchIdRoute: typeof AuthenticatedVouchVouchIdRoute
+  AuthenticatedVouchHistoryRoute: typeof AuthenticatedVouchHistoryRoute
+  AuthenticatedVouchIndexRoute: typeof AuthenticatedVouchIndexRoute
+  AuthenticatedVouchPreviewCodeRoute: typeof AuthenticatedVouchPreviewCodeRoute
+}
+
+const AuthenticatedVouchRouteRouteChildren: AuthenticatedVouchRouteRouteChildren =
+  {
+    AuthenticatedVouchVouchIdRoute: AuthenticatedVouchVouchIdRoute,
+    AuthenticatedVouchHistoryRoute: AuthenticatedVouchHistoryRoute,
+    AuthenticatedVouchIndexRoute: AuthenticatedVouchIndexRoute,
+    AuthenticatedVouchPreviewCodeRoute: AuthenticatedVouchPreviewCodeRoute,
+  }
+
+const AuthenticatedVouchRouteRouteWithChildren =
+  AuthenticatedVouchRouteRoute._addFileChildren(
+    AuthenticatedVouchRouteRouteChildren,
+  )
+
 interface AuthenticatedRouteRouteChildren {
+  AuthenticatedVisitorsRouteRoute: typeof AuthenticatedVisitorsRouteRouteWithChildren
+  AuthenticatedVouchRouteRoute: typeof AuthenticatedVouchRouteRouteWithChildren
   AuthenticatedProfileRoute: typeof AuthenticatedProfileRoute
 }
 
 const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedVisitorsRouteRoute: AuthenticatedVisitorsRouteRouteWithChildren,
+  AuthenticatedVouchRouteRoute: AuthenticatedVouchRouteRouteWithChildren,
   AuthenticatedProfileRoute: AuthenticatedProfileRoute,
 }
 
