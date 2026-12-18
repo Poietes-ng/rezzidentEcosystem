@@ -12,7 +12,7 @@ export function BillSearchBar({ value, onChange, onClear }: BillSearchBarProps):
   const [isFocused, setIsFocused] = useState<boolean>(false)
 
   return (
-    <div className="w-full px-6 pt-2">
+    <div className="w-full px-6 pt-5">
       <div
         className={cn(
           'flex h-11 w-full items-center gap-2.5 border-b transition-colors',

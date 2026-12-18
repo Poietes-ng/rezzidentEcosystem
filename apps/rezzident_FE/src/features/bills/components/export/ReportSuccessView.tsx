@@ -41,13 +41,13 @@ export function ReportSuccessView({
 
   return (
     <main className="flex flex-1 flex-col items-center justify-center px-6 py-12 text-center">
-      <div
-        aria-hidden="true"
-        className="bg-successGreen/15 flex h-28 w-28 items-center justify-center rounded-full"
-      >
-        <div className="bg-successGreen flex h-20 w-20 items-center justify-center rounded-full">
-          <span className="material-symbols-outlined text-[42px] text-white">check</span>
-        </div>
+      <div className="relative flex items-center justify-center">
+        <img
+          src="/assets/success-circle.svg"
+          alt=""
+          aria-hidden="true"
+          className="h-28 w-28 object-contain"
+        />
       </div>
 
       <h1 className="font-dmsans text-actionDark mt-7 text-[26px] leading-8 font-bold">{title}</h1>

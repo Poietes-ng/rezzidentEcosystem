@@ -8,12 +8,15 @@ export const Route = createFileRoute('/_authenticated')({
 
 function AuthenticatedLayout(): ReactNode {
   const location = useLocation()
-  const isUserDashboard =
-    location.pathname === '/user-dashboard' || location.pathname.startsWith('/user-dashboard/')
+  const hideTopNavigation =
+    location.pathname === '/user-dashboard' ||
+    location.pathname.startsWith('/user-dashboard/') ||
+    location.pathname === '/bills' ||
+    location.pathname.startsWith('/bills/')
 
   return (
     <div className="relative min-h-screen bg-white">
-      {!isUserDashboard && <Navigation />}
+      {!hideTopNavigation && <Navigation />}
       <Outlet />
     </div>
   )

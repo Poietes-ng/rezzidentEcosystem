@@ -126,7 +126,7 @@ export function BillsHomePage(): ReactNode {
 
   return (
     <div className="bg-lightCream flex min-h-dvh w-full justify-center">
-      <div className="bg-lightCream relative flex min-h-dvh w-full max-w-[768px] flex-col pb-24">
+      <div className="bg-lightCream relative flex min-h-dvh w-full max-w-[768px] flex-col overflow-x-hidden pt-[calc(env(safe-area-inset-top,0px)+1.5rem)] pb-24 md:pt-8">
         <Toast
           open={toast.open}
           onClose={toast.close}

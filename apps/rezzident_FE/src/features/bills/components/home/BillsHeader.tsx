@@ -12,7 +12,7 @@ export function BillsHeader({
   hasActiveFilters = false,
 }: BillsHeaderProps): ReactNode {
   return (
-    <header className="relative flex h-14 w-full items-center justify-center px-6 pt-2">
+    <header className="relative flex min-h-[40px] w-full items-center justify-center px-6">
       <h1 className="font-dmsans text-actionDark text-[18px] leading-6 font-bold">Bills</h1>
 
       <div className="absolute right-4 flex items-center gap-1">

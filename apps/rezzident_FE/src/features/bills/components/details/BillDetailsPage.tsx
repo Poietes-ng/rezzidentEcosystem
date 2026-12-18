@@ -98,7 +98,7 @@ export function BillDetailsPage(): ReactNode {
 
   return (
     <div className="bg-lightCream flex min-h-dvh w-full justify-center">
-      <div className="bg-lightCream relative flex min-h-dvh w-full max-w-[768px] flex-col pb-12">
+      <div className="bg-lightCream relative flex min-h-dvh w-full max-w-[768px] flex-col overflow-x-hidden pt-[calc(env(safe-area-inset-top,0px)+1.5rem)] pb-12 md:pt-8">
         {toastElement}
         <PaymentRedirectOverlay open={stage === 'redirecting'} />
         <ShareReceiptOverlay open={stage === 'sharing-receipt'} />
@@ -111,7 +111,7 @@ export function BillDetailsPage(): ReactNode {
           />
         ) : (
           <>
-            <header className="relative flex h-14 w-full items-center justify-center px-6 pt-2">
+            <header className="relative flex min-h-[40px] w-full items-center justify-center px-6">
               <button
                 type="button"
                 onClick={handleBack}
@@ -129,7 +129,7 @@ export function BillDetailsPage(): ReactNode {
 
             <NetworkStatusBanner />
 
-            <main className="flex flex-1 flex-col gap-5 px-6 pt-4">
+            <main className="flex flex-1 flex-col gap-5 px-6 pt-6">
               {isLoading && <BillDetailsSkeleton />}
 
               {!isLoading && isError && (

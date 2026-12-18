@@ -89,15 +89,15 @@ export function PaymentReceiptCard({
         <main className="relative z-10 mt-4 flex flex-1 flex-col items-center justify-between gap-6">
           <section
             aria-label="Payment receipt"
-            className="flex w-full max-w-[345px] flex-col items-center rounded-[24px] bg-white px-6 py-7 shadow-xl"
+            className="flex w-full max-w-[345px] flex-col items-center rounded-[16px] bg-white px-6 py-7 shadow-xl"
           >
-            <div
-              aria-hidden="true"
-              className="bg-successGreen/15 flex h-20 w-20 items-center justify-center rounded-full"
-            >
-              <div className="bg-successGreen flex h-14 w-14 items-center justify-center rounded-full">
-                <span className="material-symbols-outlined text-[30px] text-white">check</span>
-              </div>
+            <div className="relative flex items-center justify-center">
+              <img
+                src="/assets/success-circle.svg"
+                alt=""
+                aria-hidden="true"
+                className="h-20 w-20 object-contain"
+              />
             </div>
 
             <p className="font-dmsans text-successGreen mt-4 text-[12px] leading-4 font-semibold tracking-wider uppercase">

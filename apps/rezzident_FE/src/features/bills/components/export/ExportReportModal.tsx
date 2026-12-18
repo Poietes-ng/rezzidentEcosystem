@@ -1,6 +1,7 @@
 import { useState } from 'react'
-import { formatPickerDate } from '../../utils/formatBillDate'
+import { CustomDateRangeFields } from './CustomDateRangeFields'
 import type { ReactNode } from 'react'
+import type { CustomDateFieldKey } from './CustomDateRangeFields'
 import type { DatePreset, GenerateReportParams, ReportCategory } from '../../types/bills.types'
 import { Button, DatePicker, Modal, ServerDowntimeError } from '#/shared/components/ui'
 import { cn } from '#/shared/utils/cn'
@@ -55,7 +56,7 @@ export function ExportReportModal({
   onDismissError,
   onClose,
 }: ExportReportModalProps): ReactNode {
-  const [activeDateField, setActiveDateField] = useState<'from' | 'to' | null>(null)
+  const [activeDateField, setActiveDateField] = useState<CustomDateFieldKey | null>(null)
 
   const isCustom = params.datePreset === 'custom'
   const hasBothCustomDates = Boolean(params.from && params.to)
@@ -195,54 +196,12 @@ export function ExportReportModal({
               </fieldset>
 
               {isCustom && (
-                <div className="mt-4 flex flex-col gap-3">
-                  {[
-                    {
-                      key: 'from' as const,
-                      label: 'From',
-                      placeholder: 'Select start date',
-                      value: params.from,
-                    },
-                    {
-                      key: 'to' as const,
-                      label: 'To',
-                      placeholder: 'Select end date',
-                      value: params.to,
-                    },
-                  ].map((field) => (
-                    <div key={field.key} className="flex flex-col gap-1">
-                      <span className="font-dmsans text-warmGray text-[13px]">{field.label}</span>
-                      <button
-                        type="button"
-                        onClick={() => setActiveDateField(field.key)}
-                        aria-label={
-                          field.label === 'From' ? 'Select start date' : 'Select end date'
-                        }
-                        className="border-mutedOlive focus-visible:border-actionYellow flex h-11 w-full cursor-pointer items-center justify-between border-b bg-transparent text-left outline-none"
-                      >
-                        <span
-                          className={cn(
-                            'font-dmsans text-[15px]',
-                            field.value ? 'text-actionDark font-medium' : 'text-slateGray',
-                          )}
-                        >
-                          {field.value ? formatPickerDate(field.value) : field.placeholder}
-                        </span>
-                        <span
-                          className="material-symbols-outlined text-actionDark text-[20px]"
-                          aria-hidden="true"
-                        >
-                          calendar_today
-                        </span>
-                      </button>
-                    </div>
-                  ))}
-                  {isCustomRangeInvalid && (
-                    <p role="alert" className="font-dmsans text-errorRed text-[13px] leading-5">
-                      End date must be on or after the start date.
-                    </p>
-                  )}
-                </div>
+                <CustomDateRangeFields
+                  from={params.from}
+                  to={params.to}
+                  isRangeInvalid={isCustomRangeInvalid}
+                  onSelectField={setActiveDateField}
+                />
               )}
 
               {showNoBillsWarning && (
@@ -259,7 +218,7 @@ export function ExportReportModal({
                 disabled={isGenerateDisabled}
                 aria-disabled={isGenerateDisabled}
                 onClick={onGenerate}
-                className="mt-5 w-full"
+                className="mt-6 w-full"
                 buttonStyle={GENERATE_BTN_STYLE}
               >
                 Generate Report

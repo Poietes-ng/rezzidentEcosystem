@@ -2,9 +2,11 @@ import { colors } from '@rezzident/design-tokens'
 import { useEffect, useState } from 'react'
 import { MAX_BILL_AMOUNT } from '../../types/bills.types'
 import { formatBillAmount, formatCompactNaira } from '../../utils/formatBillAmount'
+import { CustomDateRangeFields } from '../export/CustomDateRangeFields'
 import type { ReactNode } from 'react'
+import type { CustomDateFieldKey } from '../export/CustomDateRangeFields'
 import type { DatePreset } from '../../types/bills.types'
-import { Button, Modal, RangeSlider } from '#/shared/components/ui'
+import { Button, DatePicker, Modal, RangeSlider } from '#/shared/components/ui'
 import { cn } from '#/shared/utils/cn'
 
 export interface BillFilterValues {
@@ -54,6 +56,7 @@ export function BillFilterModal({
   const [from, setFrom] = useState<string>(initialValues.from ?? '')
   const [to, setTo] = useState<string>(initialValues.to ?? '')
   const [maxAmount, setMaxAmount] = useState<number>(initialValues.maxAmount ?? MAX_BILL_AMOUNT)
+  const [activeDateField, setActiveDateField] = useState<CustomDateFieldKey | null>(null)
 
   useEffect(() => {
     if (open) {
@@ -61,6 +64,7 @@ export function BillFilterModal({
       setFrom(initialValues.from ?? '')
       setTo(initialValues.to ?? '')
       setMaxAmount(initialValues.maxAmount ?? MAX_BILL_AMOUNT)
+      setActiveDateField(null)
     }
   }, [
     open,
@@ -69,6 +73,20 @@ export function BillFilterModal({
     initialValues.to,
     initialValues.maxAmount,
   ])
+
+  function handleApplyCustomDate(isoDate: string): void {
+    if (activeDateField === 'from') setFrom(isoDate)
+    else if (activeDateField === 'to') setTo(isoDate)
+    setActiveDateField(null)
+  }
+
+  function handleModalClose(): void {
+    if (activeDateField) {
+      setActiveDateField(null)
+      return
+    }
+    onClose()
+  }
 
   function handleReset(): void {
     setDatePreset(undefined)
@@ -98,7 +116,7 @@ export function BillFilterModal({
   return (
     <Modal
       open={open}
-      onClose={onClose}
+      onClose={handleModalClose}
       titleId="bill-filter-modal-title"
       className="max-w-[360px]"
     >
@@ -112,7 +130,7 @@ export function BillFilterModal({
           </h2>
           <button
             type="button"
-            onClick={onClose}
+            onClick={handleModalClose}
             aria-label="Close"
             className="text-actionDark hover:bg-stoneEdge/20 focus-visible:ring-actionDark flex h-8 w-8 cursor-pointer items-center justify-center rounded-full transition-colors focus-visible:ring-2 focus-visible:outline-none"
           >
@@ -122,102 +140,101 @@ export function BillFilterModal({
           </button>
         </div>
 
-        <fieldset className="mt-4 flex flex-col gap-3">
-          <legend className="sr-only">Filter by Date</legend>
-          {DATE_OPTIONS.map((option) => {
-            const isSelected = datePreset === option.value
-            return (
-              <label
-                key={option.value}
-                className="font-dmsans text-actionDark flex cursor-pointer items-center gap-3 text-[15px]"
-              >
-                <input
-                  type="radio"
-                  name="bill-date-preset"
-                  value={option.value}
-                  checked={isSelected}
-                  onChange={() => setDatePreset(option.value)}
-                  className="sr-only"
-                />
-                <span
-                  aria-hidden="true"
-                  className={cn(
-                    'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
-                    isSelected ? 'border-actionDark' : 'border-actionDark/70',
-                  )}
-                >
-                  {isSelected && <span className="bg-actionDark h-2.5 w-2.5 rounded-full" />}
-                </span>
-                <span>{option.label}</span>
-              </label>
-            )
-          })}
-        </fieldset>
-
-        {datePreset === 'custom' && (
-          <div className="mt-4 grid grid-cols-2 gap-3">
-            {[
-              { id: 'filter-date-from', label: 'From', value: from, onChange: setFrom },
-              { id: 'filter-date-to', label: 'To', value: to, onChange: setTo },
-            ].map((field) => (
-              <div key={field.id} className="flex flex-col gap-1">
-                <label htmlFor={field.id} className="font-dmsans text-warmGray text-[12px]">
-                  {field.label}
-                </label>
-                <input
-                  id={field.id}
-                  type="date"
-                  value={field.value}
-                  onChange={(event) => field.onChange(event.target.value)}
-                  className="border-mutedOlive focus:border-actionYellow font-dmsans text-actionDark w-full border-b bg-transparent py-1.5 text-[14px] outline-none"
-                />
-              </div>
-            ))}
-          </div>
-        )}
-
-        <div className="mt-6">
-          <div className="flex items-center justify-between">
-            <h3 className="font-dmsans text-actionDark text-[18px] leading-6 font-bold">Amount</h3>
-            {maxAmount < MAX_BILL_AMOUNT && (
-              <span className="font-dmsans text-warmGray text-[13px] font-medium">
-                Up to {formatBillAmount(maxAmount)}
-              </span>
-            )}
-          </div>
-          <RangeSlider
-            id="bill-amount-slider"
-            min={0}
-            max={MAX_BILL_AMOUNT}
-            step={50_000}
-            value={maxAmount}
-            onChange={setMaxAmount}
-            minLabel={formatCompactNaira(0)}
-            maxLabel={formatCompactNaira(MAX_BILL_AMOUNT)}
-            ariaLabel="Maximum bill amount"
-            valueText={formatBillAmount(maxAmount)}
-            className="mt-3"
+        {activeDateField ? (
+          <DatePicker
+            value={activeDateField === 'from' ? from : to}
+            onApply={handleApplyCustomDate}
+            className="mt-4"
           />
-        </div>
+        ) : (
+          <>
+            <fieldset className="mt-4 flex flex-col gap-3">
+              <legend className="sr-only">Filter by Date</legend>
+              {DATE_OPTIONS.map((option) => {
+                const isSelected = datePreset === option.value
+                return (
+                  <label
+                    key={option.value}
+                    className="font-dmsans text-actionDark flex cursor-pointer items-center gap-3 text-[15px]"
+                  >
+                    <input
+                      type="radio"
+                      name="bill-date-preset"
+                      value={option.value}
+                      checked={isSelected}
+                      onChange={() => setDatePreset(option.value)}
+                      className="sr-only"
+                    />
+                    <span
+                      aria-hidden="true"
+                      className={cn(
+                        'flex h-5 w-5 shrink-0 items-center justify-center rounded-full border-2 transition-colors',
+                        isSelected ? 'border-actionDark' : 'border-actionDark/70',
+                      )}
+                    >
+                      {isSelected && <span className="bg-actionDark h-2.5 w-2.5 rounded-full" />}
+                    </span>
+                    <span>{option.label}</span>
+                  </label>
+                )
+              })}
+            </fieldset>
 
-        <div className="mt-6 grid grid-cols-2 gap-3">
-          <Button
-            variant="secondary"
-            onClick={handleReset}
-            className="w-full"
-            buttonStyle={RESET_BTN_STYLE}
-          >
-            Reset
-          </Button>
-          <Button
-            variant="primary"
-            onClick={handleApply}
-            className="w-full"
-            buttonStyle={MODAL_BTN_STYLE}
-          >
-            Apply
-          </Button>
-        </div>
+            {datePreset === 'custom' && (
+              <CustomDateRangeFields
+                from={from || undefined}
+                to={to || undefined}
+                isRangeInvalid={Boolean(from && to && from > to)}
+                onSelectField={setActiveDateField}
+              />
+            )}
+
+            <div className="mt-6">
+              <div className="flex items-center justify-between">
+                <h3 className="font-dmsans text-actionDark text-[18px] leading-6 font-bold">
+                  Amount
+                </h3>
+                {maxAmount < MAX_BILL_AMOUNT && (
+                  <span className="font-dmsans text-warmGray text-[13px] font-medium">
+                    Up to {formatBillAmount(maxAmount)}
+                  </span>
+                )}
+              </div>
+              <RangeSlider
+                id="bill-amount-slider"
+                min={0}
+                max={MAX_BILL_AMOUNT}
+                step={50_000}
+                value={maxAmount}
+                onChange={setMaxAmount}
+                minLabel={formatCompactNaira(0)}
+                maxLabel={formatCompactNaira(MAX_BILL_AMOUNT)}
+                ariaLabel="Maximum bill amount"
+                valueText={formatBillAmount(maxAmount)}
+                className="mt-3"
+              />
+            </div>
+
+            <div className="mt-6 grid grid-cols-2 gap-3">
+              <Button
+                variant="secondary"
+                onClick={handleReset}
+                className="w-full"
+                buttonStyle={RESET_BTN_STYLE}
+              >
+                Reset
+              </Button>
+              <Button
+                variant="primary"
+                onClick={handleApply}
+                className="w-full"
+                buttonStyle={MODAL_BTN_STYLE}
+              >
+                Apply
+              </Button>
+            </div>
+          </>
+        )}
       </div>
     </Modal>
   )

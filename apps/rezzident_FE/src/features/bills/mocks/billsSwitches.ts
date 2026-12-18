@@ -10,7 +10,7 @@ export let MOCK_BILLS_ERROR = false
 export let MOCK_PAYMENT_ERROR = false
 
 /** true = generateBillReport rejects so the red "Report generation failed" card renders. */
-export let MOCK_REPORT_GENERATE_ERROR = false
+export let MOCK_REPORT_GENERATE_ERROR = true
 
 /** true = downloadBillReport rejects so the red "Download failed" card renders. */
 export let MOCK_REPORT_DOWNLOAD_ERROR = false
